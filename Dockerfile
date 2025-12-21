@@ -1,12 +1,17 @@
-FROM node:18
+FROM node
 
-ENV NODE_ENV=dev
+ENV MONGO_URL="mongodb://admin:qwerty@mongo:27017"
 
-RUN mkdir -p heeha
+RUN mkdir -p techgen
 
-WORKDIR /heeha
+WORKDIR /techgen
+
 COPY . .
+
 RUN npm install express mongodb
 
 EXPOSE 5050
-CMD ["node", "server.js"]
+
+CMD ["node","server.js"]
+
+
